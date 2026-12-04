@@ -46,6 +46,17 @@ temporal modeling improves localization. We expect to present quantitative compa
 bounding-box IoU, alongside qualitative examples showing correct predictions and common failure cases. If time
 permits, we will conduct ablations on frame sampling rate and motion features, and extend the task to online
 anticipation, where predictions must use only frames available up to the current time.
+## Repository Structure
+
+| File | Description |
+| :--- | :--- |
+| [`physion_data_download.ipynb`](physion_data_download.ipynb) | Downloads Physion *Support* scenario videos, extracts RGB frames, and prepares raw clips for frame-level annotation in CVAT. |
+| [`CVAT_Annotation_Parser.ipynb`](CVAT_Annotation_Parser.ipynb) | Parses exported CVAT XML annotations (`no_precursor`, `early_precursor`, `golden_precursor`, `late_precursor`) and bounding-box coordinates (`xtl, ytl, xbr, ybr`) into a unified per-frame CSV (`combined_frame_labels_with_bboxes.csv`). |
+| [`data_pipeline.md`](data_pipeline.md) | Documentation of the data annotation and processing. |
+| [`Baseline.ipynb`](Baseline.ipynb) | Implements and evaluates the three baselines: Heuristic Motion Threshold, Static Single-Frame NN, and Vanilla 1-Layer GRU. |
+| [`PrecursorModel.ipynb`](PrecursorModel.ipynb) | Implements and evaluates the temporal-only **Residual GRU** and **Spatial-Motion GRU** models using equilibrium-subtracted ResNet-18 embeddings, velocity, spatial motion features, and Distance-Aware Loss. |
+| [`SpatialLocalization.ipynb`](SpatialLocalization.ipynb) | Final end-to-end **Multi-Task Spatial-Motion GRU** training and evaluation notebook combining precursor classification with auxiliary bounding-box regression, spatial localization evaluation, and timeline visualizations. |
+
 ## References
 [1] Rohit Girdhar and Kristen Grauman. Anticipative video transformer. In Proceedings of the IEEE/CVF Inter-
 national Conference on Computer Vision (ICCV), pages 13505–13515, October 2021.
